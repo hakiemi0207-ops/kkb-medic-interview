@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KKB Bloodline | Record Calon</title>
+<style>
+:root{--red:#b51224;--dark:#111;--gold:#d6a52b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eee;color:#222}
+header{background:linear-gradient(135deg,#111,#650b18,#b51224);color:white;text-align:center;padding:35px 15px;border-bottom:5px solid var(--gold)}
+.logo{font-size:40px;font-weight:bold;letter-spacing:5px}
+header h1{font-size:25px;margin:10px 0}
+header p{font-size:12px;letter-spacing:2px}
+nav{background:#111;padding:13px;text-align:center}
+nav a{color:white;text-decoration:none;font-weight:bold;margin:0 12px}
+nav a:hover{color:var(--gold)}
+.container{max-width:1050px;margin:25px auto;padding:0 15px}
+.panel{background:white;padding:24px;margin-bottom:22px;border-radius:9px;border-top:5px solid var(--red);box-shadow:0 3px 12px #00000012}
+h2{color:var(--red);margin-top:0;border-bottom:1px solid #ddd;padding-bottom:12px}
+input{width:100%;padding:13px;border:1px solid #ccc;border-radius:5px;font-size:14px}
+button{border:0;border-radius:5px;padding:11px 15px;font-weight:bold;cursor:pointer;margin:4px}
+.red{background:var(--red);color:white}
+.black{background:#111;color:white}
+.gray{background:#ddd;color:#222}
+.gold{background:var(--gold);color:#111}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+.record{background:#fafafa;border:1px solid #ddd;border-left:5px solid var(--red);border-radius:7px;padding:17px;margin:13px 0}
+.record h3{margin:0 0 10px;color:var(--red)}
+.record p{font-size:14px;margin:7px 0;overflow-wrap:anywhere}
+.badge{display:inline-block;background:var(--red);color:white;padding:6px 10px;border-radius:4px;font-size:12px;font-weight:bold}
+.green{background:#168447}
+.graybadge{background:#555}
+.details{display:none;background:white;padding:14px;margin-top:12px;border:1px solid #ddd;border-radius:5px;line-height:1.6;overflow-wrap:anywhere}
+.empty{text-align:center;padding:30px;color:#777;background:#fafafa;border-radius:6px}
+.note{font-size:12px;color:#777;line-height:1.6}
+footer{background:#111;color:white;text-align:center;padding:22px;margin-top:35px;font-size:13px}
+@media(max-width:650px){.panel{padding:17px}header h1{font-size:20px}nav a{display:inline-block;margin:6px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">KKB</div>
+  <h1>KEMENTERIAN KESIHATAN BLOODLINE</h1>
+  <p>MEDICAL DEPARTMENT</p>
+  <p>MEDIC INTERVIEW • CANDIDATE RECORDS</p>
+</header>
+
+<nav>
+  <a href="index.html">INTERVIEW</a>
+  <a href="records.html">RECORD CALON</a>
+</nav>
+
+<main class="container">
+<section class="panel">
+  <h2>RECORD MAKLUMAT CALON</h2>
+  <p class="note">Semua calon yang disimpan daripada halaman Interview akan disenaraikan di sini.</p>
+
+  <input type="search" id="search" placeholder="Cari nama IC, Discord atau nama interviewer...">
+
+  <div class="actions">
+    <button class="gold" onclick="displayRecords()">REFRESH RECORD</button>
+    <button class="black" onclick="exportCSV()">EXPORT CSV</button>
+  </div>
+
+  <p id="count"><b>Jumlah rekod: 0</b></p>
+  <div id="recordList"></div>
+</section>
+
+<section class="panel">
+  <h2>PENGURUSAN RECORD</h2>
+  <p class="note">
+    Padam rekod hanya jika anda pasti. Eksport CSV secara berkala sebagai salinan
+    simpanan. Rekod yang dipadam tidak boleh dipulihkan melalui halaman ini.
+  </p>
+  <button class="red" onclick="deleteAll()">PADAM SEMUA RECORD</button>
+  <button class="gray" onclick="window.location.href='index.html'">KEMBALI KE INTERVIEW</button>
+</section>
+</main>
+
+<footer>KKB BLOODLINE • MEDICAL DEPARTMENT<br>CANDIDATE RECORD MANAGEMENT</footer>
+
+<script>
+const KEY="kkbAssessment";
+
+function getRecords(){
+  try{return JSON.parse(localStorage.getItem(KEY))||[]}
+  catch(e){return []}
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
+}
+
+function displayRecords(){
+  const records=getRecords();
+  const search=document.getElementById("search").value.toLowerCase().trim();
+
+  const filtered=records.filter(r=>
+    String(r.name||"").toLowerCase().includes(search)||
+    String(r.discord||"").toLowerCase().includes(search)||
+    String(r.interviewer||"").toLowerCase().includes(search)
+  );
+
+  document.getElementById("count").innerHTML=
+    "<b>Jumlah rekod: "+records.length+" | Dipaparkan: "+filtered.length+"</b>";
+
+  const list=document.getElementById("recordList");
+
+  if(filtered.length===0){
+    list.innerHTML='<div class="empty">Tiada rekod calon dijumpai.</div>';
+    return;
+  }
+
+  list.innerHTML=filtered.map(r=>{
+    const badgeClass=r.total>=70?"green":r.total>=50?"graybadge":"";
+    return `
+    <article class="record">
+      <h3>${escapeHTML(r.name)}</h3>
+      <p><b>Umur IC:</b> ${escapeHTML(r.age)}</p>
+      <p><b>Discord:</b> ${escapeHTML(r.discord)}</p>
+      <p><b>Interviewer:</b> ${escapeHTML(r.interviewer)}</p>
+      <p><b>Tarikh Interview:</b> ${escapeHTML(r.date)}</p>
+      <p><b>Markah:</b> ${escapeHTML(r.total)} / 100</p>
+      <span class="badge ${badgeClass}">${escapeHTML(r.decision)}</span>
+
+      <div class="actions">
+        <button class="black" onclick="toggleDetails('${r.id}')">LIHAT MAKLUMAT</button>
+        <button class="red" onclick="deleteRecord('${r.id}')">PADAM RECORD</button>
+      </div>
+
+      <div class="details" id="details-${r.id}">
+        <h4>MAKLUMAT CALON</h4>
+        <p><b>Nama IC:</b> ${escapeHTML(r.name)}</p>
+        <p><b>Umur:</b> ${escapeHTML(r.age)}</p>
+        <p><b>Discord:</b> ${escapeHTML(r.discord)}</p>
+        <p><b>Interviewer:</b> ${escapeHTML(r.interviewer)}</p>
+        <p><b>Tarikh:</b> ${escapeHTML(r.date)}</p>
+        <p><b>Pengalaman Roleplay:</b><br>${escapeHTML(r.rpExperience)}</p>
+        <p><b>Pernah menyertai Medical Department:</b> ${escapeHTML(r.previousMedical)}</p>
+        <p><b>Sebab meninggalkan department:</b><br>${escapeHTML(r.previousReason)}</p>
+
+        <h4>MARKAH PENILAIAN</h4>
+        <p>Communication: ${escapeHTML(r.communication)} / 10</p>
+        <p>Medic Knowledge: ${escapeHTML(r.knowledge)} / 20</p>
+        <p>Roleplay: ${escapeHTML(r.roleplay)} / 30</p>
+        <p>Discipline & Attitude: ${escapeHTML(r.discipline)} / 20</p>
+        <p>Commitment: ${escapeHTML(r.commitment)} / 20</p>
+        <p><b>Jumlah: ${escapeHTML(r.total)} / 100</b></p>
+        <p><b>Keputusan: ${escapeHTML(r.decision)}</b></p>
+        <p><b>Ulasan Interviewer:</b><br>${escapeHTML(r.remarks)}</p>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function toggleDetails(id){
+  const box=document.getElementById("details-"+id);
+  if(box) box.style.display=box.style.display==="block"?"none":"block";
+}
+
+function deleteRecord(id){
+  if(!confirm("Anda pasti mahu memadam rekod calon ini?"))return;
+  const records=getRecords().filter(r=>r.id!==id);
+  localStorage.setItem(KEY,JSON.stringify(records));
+  displayRecords();
+}
+
+function deleteAll(){
+  const records=getRecords();
+  if(records.length===0){
+    alert("Tiada rekod untuk dipadam.");
+    return;
+  }
+  if(!confirm("AMARAN: Anda pasti mahu memadam SEMUA "+records.length+" rekod calon?"))return;
+  if(!confirm("Pengesahan terakhir: Padam semua rekod ini?"))return;
+  localStorage.removeItem(KEY);
+  displayRecords();
+}
+
+function csvCell(value){
+  return '"'+String(value??"").replace(/"/g,'""')+'"';
+}
+
+function exportCSV(){
+  const records=getRecords();
+  if(records.length===0){
+    alert("Tiada rekod untuk dieksport.");
+    return;
+  }
+
+  const headers=[
+    "Tarikh","Nama IC","Umur","Discord","Interviewer",
+    "Pengalaman RP","Pernah Medical Department","Sebab Keluar",
+    "Communication","Knowledge","Roleplay","Discipline",
+    "Commitment","Jumlah","Keputusan","Ulasan"
+  ];
+
+  const rows=records.map(r=>[
+    r.date,r.name,r.age,r.discord,r.interviewer,r.rpExperience,
+    r.previousMedical,r.previousReason,r.communication,r.knowledge,
+    r.roleplay,r.discipline,r.commitment,r.total,r.decision,r.remarks
+  ]);
+
+  const csv="\uFEFF"+[
+    headers.map(csvCell).join(","),
+    ...rows.map(row=>row.map(csvCell).join(","))
+  ].join("\r\n");
+
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="KKB_Bloodline_Candidate_Records.csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById("search").addEventListener("input",displayRecords);
+displayRecords();
+</script>
+</body>
+</html>
