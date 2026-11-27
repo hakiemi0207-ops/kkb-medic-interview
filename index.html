@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KKB Bloodline | Medic Interview</title>
+<style>
+:root{--red:#b51224;--dark:#111;--light:#f4f4f4;--gold:#d6a52b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eee;color:#222}
+header{background:linear-gradient(135deg,#111,#650b18,#b51224);color:white;text-align:center;padding:35px 15px;border-bottom:5px solid var(--gold)}
+.logo{font-size:40px;font-weight:bold;letter-spacing:5px}
+header h1{font-size:25px;margin:10px 0}
+header p{font-size:12px;letter-spacing:2px;margin:5px}
+nav{background:#111;padding:13px;text-align:center}
+nav a{color:white;text-decoration:none;font-weight:bold;margin:0 12px}
+nav a:hover{color:var(--gold)}
+.container{max-width:1050px;margin:25px auto;padding:0 15px}
+.panel{background:white;padding:24px;margin-bottom:22px;border-radius:9px;border-top:5px solid var(--red);box-shadow:0 3px 12px #00000012}
+h2{color:var(--red);margin-top:0;border-bottom:1px solid #ddd;padding-bottom:12px}
+h3{margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+label{display:block;font-weight:bold;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:5px;font:14px Arial}
+textarea{min-height:85px;resize:vertical}
+.question{background:#f7f7f7;border-left:4px solid var(--red);padding:14px;margin:12px 0;border-radius:5px}
+details{margin-top:9px}
+summary{cursor:pointer;color:var(--red);font-weight:bold}
+.answer{font-size:13px;color:#555;line-height:1.6}
+.script{background:#fff3f4;border-left:4px solid var(--red);padding:17px;line-height:1.8;border-radius:5px}
+.score-row{display:grid;grid-template-columns:1fr 120px;gap:12px;align-items:center;margin:14px 0}
+.score-row input{text-align:center}
+.total{background:#111;color:white;padding:20px;text-align:center;border-radius:7px;margin-top:20px}
+.total strong{display:block;font-size:32px;color:#ff5262;margin:8px}
+button{border:0;border-radius:5px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:5px 3px}
+.red{background:var(--red);color:white}
+.black{background:#111;color:white}
+.gray{background:#ddd;color:#222}
+.gold{background:var(--gold);color:#111}
+.note{font-size:12px;color:#777}
+footer{background:#111;color:white;text-align:center;padding:22px;margin-top:35px;font-size:13px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:17px}.score-row{grid-template-columns:1fr 90px}header h1{font-size:20px}nav a{display:inline-block;margin:6px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">KKB</div>
+  <h1>KEMENTERIAN KESIHATAN BLOODLINE</h1>
+  <p>MEDICAL DEPARTMENT</p>
+  <p>MEDIC RECRUITMENT • INTERVIEW SYSTEM</p>
+</header>
+
+<nav>
+  <a href="index.html">INTERVIEW</a>
+  <a href="records.html">RECORD CALON</a>
+</nav>
+
+<main class="container">
+
+<form id="interviewForm">
+
+<section class="panel">
+<h2>01. MAKLUMAT CALON</h2>
+<p class="note">Lengkapkan maklumat calon sebelum memulakan interview.</p>
+<div class="grid">
+  <div>
+    <label>Nama IC Calon *</label>
+    <input id="candidateName" required placeholder="Contoh: Ahmad bin Ali">
+  </div>
+  <div>
+    <label>Umur IC *</label>
+    <input id="candidateAge" type="number" min="1" max="100" required placeholder="Contoh: 20">
+  </div>
+  <div>
+    <label>Discord Username *</label>
+    <input id="candidateDiscord" required placeholder="Contoh: ahmad123">
+  </div>
+  <div>
+    <label>Nama Interviewer *</label>
+    <input id="interviewerName" required placeholder="Nama interviewer">
+  </div>
+</div>
+<label>Pengalaman Roleplay</label>
+<textarea id="rpExperience" placeholder="Pengalaman calon dalam dunia Roleplay..."></textarea>
+<label>Pernah menyertai Medical Department sebelum ini?</label>
+<select id="previousMedical">
+  <option value="Tidak">Tidak</option>
+  <option value="Ya">Ya</option>
+</select>
+<label>Jika pernah, sebab meninggalkan department tersebut</label>
+<textarea id="previousReason" placeholder="Nyatakan sebab jika berkaitan..."></textarea>
+</section>
+
+<section class="panel">
+<h2>02. PENILAIAN INTERVIEW</h2>
+<p class="note">Masukkan markah berdasarkan prestasi calon.</p>
+<div class="score-row"><label>Communication /10</label><input id="communication" type="number" min="0" max="10" value="0"></div>
+<div class="score-row"><label>Medic Knowledge /20</label><input id="knowledge" type="number" min="0" max="20" value="0"></div>
+<div class="score-row"><label>Roleplay Situation /30</label><input id="roleplay" type="number" min="0" max="30" value="0"></div>
+<div class="score-row"><label>Discipline & Attitude /20</label><input id="discipline" type="number" min="0" max="20" value="0"></div>
+<div class="score-row"><label>Commitment /20</label><input id="commitment" type="number" min="0" max="20" value="0"></div>
+<label>Ulasan Interviewer</label>
+<textarea id="remarks" placeholder="Catatan dan ulasan interviewer..."></textarea>
+<div class="total">
+  JUMLAH MARKAH
+  <strong id="totalScore">0 / 100</strong>
+  <span id="decision">BELUM DINILAI</span>
+</div>
+<br>
+<button class="red" type="submit">SIMPAN RECORD CALON</button>
+<button class="gray" type="reset">RESET BORANG</button>
+</section>
+
+</form>
+
+<section class="panel">
+<h2>03. PANDUAN INTERVIEWER</h2>
+
+<h3>SKRIP PEMBUKAAN</h3>
+<div class="script">
+Assalamualaikum dan selamat sejahtera.
+
+Terima kasih kerana berminat untuk menyertai Medical Department KKB Bloodline.
+
+Sebelum kita mulakan sesi interview, saya ingin memperkenalkan diri terlebih dahulu. Saya merupakan wakil daripada pihak Medical Department yang akan mengendalikan sesi interview pada hari ini.
+
+Tujuan interview ini adalah untuk menilai pengetahuan, disiplin, sikap dan kesesuaian anda untuk menjadi seorang anggota Medic.
+
+Adakah anda bersedia untuk memulakan sesi interview?
+</div>
+
+<h3>BAHAGIAN A: MAKLUMAT DIRI</h3>
+<div class="question"><b>1.</b> Sila perkenalkan nama IC anda.</div>
+<div class="question"><b>2.</b> Berapakah umur IC anda?</div>
+<div class="question"><b>3.</b> Apakah nama Discord anda?</div>
+<div class="question"><b>4.</b> Berapakah pengalaman anda dalam dunia Roleplay?</div>
+<div class="question"><b>5.</b> Adakah anda pernah menyertai mana-mana Medical Department sebelum ini?</div>
+<div class="question"><b>6.</b> Jika pernah, apakah sebab anda meninggalkan department tersebut?</div>
+
+<h3>BAHAGIAN B: PENGETAHUAN MEDIC</h3>
+<div class="question">
+<b>1. Apakah tugas utama seorang Medic?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Memberikan bantuan kecemasan, merawat kecederaan, membawa pesakit ke hospital, menjaga keselamatan orang awam dan menjalankan tugas secara profesional.</p></details>
+</div>
+<div class="question">
+<b>2. Apakah tindakan pertama apabila tiba di tempat kejadian?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Pastikan kawasan selamat, periksa keadaan sekeliling, nilai keadaan pesakit, minta bantuan tambahan jika perlu dan ikut SOP.</p></details>
+</div>
+<div class="question">
+<b>3. Apakah tindakan anda jika pesakit mengalami kecederaan serius?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Pastikan keselamatan kawasan, nilai keadaan pesakit, berikan bantuan berdasarkan latihan dan SOP, hubungi bantuan tambahan dan uruskan pemindahan ke hospital.</p></details>
+</div>
+<div class="question">
+<b>4. Apakah perbezaan CPR dengan rawatan biasa?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">CPR digunakan apabila seseorang tidak sedarkan diri dan tidak bernafas secara normal. Rawatan biasa diberikan untuk kecederaan atau masalah kesihatan lain mengikut keadaan pesakit.</p></details>
+</div>
+<div class="question">
+<b>5. Mengapakah keselamatan diri Medic penting?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Untuk mengelakkan Medic menjadi mangsa, mengurangkan risiko kecederaan tambahan dan memastikan bantuan dapat diberikan dengan selamat.</p></details>
+</div>
+<div class="question">
+<b>6. Apakah tindakan jika terdapat ramai pesakit pada satu masa?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Nilai keadaan semua pesakit, utamakan kes kritikal, minta bantuan Medic tambahan dan berkomunikasi dengan pasukan.</p></details>
+</div>
+
+<h3>BAHAGIAN C: SITUASI ROLEPLAY</h3>
+<div class="question">
+<b>1. Anda tiba di lokasi kemalangan. Seorang mangsa tidak sedarkan diri dan seorang lagi cedera ringan. Apakah tindakan anda?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Pastikan kawasan selamat, nilai kedua-dua mangsa, utamakan mangsa yang tidak sedarkan diri, minta bantuan tambahan dan berikan rawatan mengikut SOP.</p></details>
+</div>
+<div class="question">
+<b>2. Anda menerima panggilan kecemasan di kawasan yang masih berlaku tembakan. Apakah tindakan anda?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Jangan memasuki kawasan yang tidak selamat. Tunggu pengesahan keselamatan daripada pihak berkuasa dan bekerjasama dengan polis.</p></details>
+</div>
+<div class="question">
+<b>3. Pesakit bersikap agresif dan enggan menerima rawatan. Bagaimanakah anda mengendalikannya?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Kekal tenang, berkomunikasi secara sopan, cuba memahami keadaan pesakit dan minta bantuan pihak berkuasa jika keselamatan terancam.</p></details>
+</div>
+<div class="question">
+<b>4. Anda tidak bersetuju dengan arahan pegawai atasan. Apakah tindakan anda?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Dengar arahan, berkomunikasi secara profesional dan bincangkan perbezaan pendapat dengan hormat. Ikut arahan yang sah dan SOP.</p></details>
+</div>
+<div class="question">
+<b>5. Terdapat tiga panggilan kecemasan pada masa yang sama tetapi hanya anda seorang Medic. Apakah tindakan anda?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Utamakan kes paling kritikal, minta bantuan tambahan, maklumkan kelewatan kepada pihak berkaitan dan uruskan panggilan mengikut keutamaan.</p></details>
+</div>
+
+<h3>BAHAGIAN D: DISIPLIN & KOMITMEN</h3>
+<div class="question">
+<b>1. Adakah anda bersedia mengikuti arahan pegawai atasan?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Bersedia mengikuti arahan yang selaras dengan peraturan dan SOP serta menghormati hierarki department.</p></details>
+</div>
+<div class="question">
+<b>2. Berapa banyak masa yang anda boleh berikan kepada Medical Department?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Memberikan komitmen yang munasabah untuk bertugas, menghadiri latihan dan menyertai aktiviti department.</p></details>
+</div>
+<div class="question">
+<b>3. Bagaimanakah anda menyelesaikan salah faham dengan anggota lain?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Berbincang secara profesional, tidak mencampurkan masalah peribadi dengan tugas dan mendapatkan bantuan pegawai atasan jika perlu.</p></details>
+</div>
+<div class="question">
+<b>4. Adakah anda sanggup menghadiri latihan untuk meningkatkan kemahiran?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Ya. Latihan penting untuk meningkatkan pengetahuan, kemahiran, disiplin dan prestasi sebagai Medic.</p></details>
+</div>
+<div class="question">
+<b>5. Apakah tindakan anda jika mengesyaki seseorang menyalahgunakan kuasa?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Kumpulkan maklumat berkaitan dan laporkan kepada pihak atasan atau pengurusan. Jangan menyebarkan tuduhan yang belum disahkan.</p></details>
+</div>
+<div class="question">
+<b>6. Mengapakah kami perlu memilih anda sebagai anggota Medic?</b>
+<details><summary>Panduan jawapan</summary><p class="answer">Tunjukkan sikap bertanggungjawab, disiplin, kerjasama berpasukan, kesediaan belajar dan komitmen terhadap department.</p></details>
+</div>
+
+<h3>SKRIP PENUTUP</h3>
+<div class="script">
+Baiklah, itu sahaja soalan yang akan diberikan kepada anda pada sesi interview kali ini.
+
+Sebelum interview ditamatkan, adakah anda mempunyai sebarang pertanyaan mengenai Medical Department?
+
+Kami akan menilai segala jawapan, sikap dan prestasi anda sepanjang sesi interview ini.
+
+Keputusan interview akan dimaklumkan melalui pihak pengurusan Medical Department.
+
+Terima kasih kerana meluangkan masa untuk menghadiri sesi interview.
+
+Semoga berjaya.
+</div>
+</section>
+</main>
+
+<footer>KKB BLOODLINE • MEDICAL DEPARTMENT<br>OFFICIAL MEDIC RECRUITMENT INTERVIEW SYSTEM</footer>
+
+<script>
+const KEY = "kkbAssessment";
+const scoreFields = {
+  communication:10,
+  knowledge:20,
+  roleplay:30,
+  discipline:20,
+  commitment:20
+};
+
+function getRecords(){
+  try{return JSON.parse(localStorage.getItem(KEY)) || []}
+  catch(e){return []}
+}
+
+function calculate(){
+  let total=0;
+  for(const [id,max] of Object.entries(scoreFields)){
+    const field=document.getElementById(id);
+    let value=Number(field.value);
+    if(!Number.isFinite(value)) value=0;
+    value=Math.max(0,Math.min(max,value));
+    field.value=value;
+    total+=value;
+  }
+  document.getElementById("totalScore").textContent=total+" / 100";
+  document.getElementById("decision").textContent=decisionFor(total);
+  return total;
+}
+
+function decisionFor(total){
+  if(total>=80)return "SANGAT DISYORKAN";
+  if(total>=70)return "LULUS";
+  if(total>=50)return "PERTIMBANGAN / TEMU DUGA SEMULA";
+  return "GAGAL";
+}
+
+Object.keys(scoreFields).forEach(id=>{
+  document.getElementById(id).addEventListener("input",calculate);
+});
+
+document.getElementById("interviewForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const total=calculate();
+  const record={
+    id:Date.now().toString()+"-"+Math.random().toString(16).slice(2),
+    date:new Date().toLocaleString("ms-MY"),
+    name:document.getElementById("candidateName").value.trim(),
+    age:document.getElementById("candidateAge").value,
+    discord:document.getElementById("candidateDiscord").value.trim(),
+    interviewer:document.getElementById("interviewerName").value.trim(),
+    rpExperience:document.getElementById("rpExperience").value,
+    previousMedical:document.getElementById("previousMedical").value,
+    previousReason:document.getElementById("previousReason").value,
+    communication:Number(document.getElementById("communication").value),
+    knowledge:Number(document.getElementById("knowledge").value),
+    roleplay:Number(document.getElementById("roleplay").value),
+    discipline:Number(document.getElementById("discipline").value),
+    commitment:Number(document.getElementById("commitment").value),
+    total:total,
+    decision:decisionFor(total),
+    remarks:document.getElementById("remarks").value
+  };
+
+  const records=getRecords();
+  records.unshift(record);
+
+  try{
+    localStorage.setItem(KEY,JSON.stringify(records));
+  }catch(error){
+    alert("Rekod gagal disimpan. Storan browser mungkin penuh.");
+    return;
+  }
+
+  alert("REKOD BERJAYA DISIMPAN!\n\nNama: "+record.name+
+        "\nMarkah: "+total+"/100\nKeputusan: "+record.decision+
+        "\n\nPergi ke halaman RECORD CALON untuk melihat rekod.");
+
+  this.reset();
+  calculate();
+  window.location.href="records.html";
+});
+
+document.getElementById("interviewForm").addEventListener("reset",()=>{
+  setTimeout(calculate,0);
+});
+
+calculate();
+</script>
+</body>
+</html>
